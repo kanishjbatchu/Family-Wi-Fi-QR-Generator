@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Wi-Fi QR Generator - Beautiful Printable Guest Wi-Fi Sheets</title>
+  <meta name="description" content="Design and print stylized Wi-Fi QR code sheets for your home. Choose cozy, minimal, retro, or gradient designs, customize text and colors, and print instantly for guests.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- Styling -->
+  
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+  <script type="module" crossorigin src="/assets/index-gEUeZRaF.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cv8cajMQ.css">
+</head>
+<body>
+
+  <!-- Web App Wrapper -->
+  <div id="app-container" class="app-layout">
+    
+    <!-- Left Configuration Panel (Hidden in print) -->
+    <aside id="config-panel" class="editor-sidebar">
+      <header class="editor-header">
+        <div class="logo-area">
+          <div class="logo-icon-wrapper">
+            <i data-lucide="qr-code" class="logo-icon"></i>
+          </div>
+          <div>
+            <h1 class="logo-title">Family Wi-Fi</h1>
+            <p class="logo-subtitle">Stylized Print Sheets</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Customization Form -->
+      <form id="generator-form" class="editor-form" autocomplete="off" onsubmit="event.preventDefault();">
+        
+        <!-- Section: Network Details -->
+        <section class="form-section">
+          <div class="section-title-wrapper">
+            <i data-lucide="wifi" class="section-icon"></i>
+            <h2 class="section-title">Network Details</h2>
+          </div>
+          
+          <div class="form-group">
+            <label for="wifi-ssid">Network Name (SSID)</label>
+            <input type="text" id="wifi-ssid" name="ssid" placeholder="My Home Wi-Fi" required>
+          </div>
+
+          <div class="form-group">
+            <label for="wifi-password">Password</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="wifi-password" name="password" placeholder="••••••••">
+              <button type="button" id="toggle-password-btn" class="icon-btn" title="Toggle password visibility">
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group half-width">
+              <label for="wifi-security">Security Type</label>
+              <select id="wifi-security" name="security">
+                <option value="WPA" selected>WPA/WPA2/WPA3</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">None (Open)</option>
+              </select>
+            </div>
+            
+            <div class="form-group half-width checkbox-group">
+              <label for="wifi-hidden" class="checkbox-label">
+                <input type="checkbox" id="wifi-hidden" name="hidden">
+                <span>Hidden SSID</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Theme & Styles -->
+        <section class="form-section">
+          <div class="section-title-wrapper">
+            <i data-lucide="palette" class="section-icon"></i>
+            <h2 class="section-title">Choose Design Theme</h2>
+          </div>
+          
+          <div class="theme-grid">
+            <label class="theme-option">
+              <input type="radio" name="theme" value="classic-cozy" checked>
+              <div class="theme-card classic-cozy-thumb">
+                <span class="theme-name">Classic Cozy</span>
+              </div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="minimalist-modern">
+              <div class="theme-card minimalist-modern-thumb">
+                <span class="theme-name">Minimal Modern</span>
+              </div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="retro-vibe">
+              <div class="theme-card retro-vibe-thumb">
+                <span class="theme-name">Retro Vibe</span>
+              </div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="forest-retreat">
+              <div class="theme-card forest-retreat-thumb">
+                <span class="theme-name">Forest Retreat</span>
+              </div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="vibrant-gradient">
+              <div class="theme-card vibrant-gradient-thumb">
+                <span class="theme-name">Vibrant Gradient</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Section: Colors & Palettes -->
+        <section class="form-section">
+          <div class="section-title-wrapper">
+            <i data-lucide="sliders" class="section-icon"></i>
+            <h2 class="section-title">Color Palette</h2>
+          </div>
+
+          <div class="preset-palettes-container">
+            <label class="palette-preset" title="Forest Green & Warm Sage">
+              <input type="radio" name="color-preset" value="forest-sage" checked>
+              <div class="palette-swatch">
+                <div style="background-color: #2d5a27;"></div>
+                <div style="background-color: #f4f6f0;"></div>
+              </div>
+            </label>
+            <label class="palette-preset" title="Midnight Indigo & Cream">
+              <input type="radio" name="color-preset" value="midnight-cream">
+              <div class="palette-swatch">
+                <div style="background-color: #1a2a3a;"></div>
+                <div style="background-color: #faf8f5;"></div>
+              </div>
+            </label>
+            <label class="palette-preset" title="Terracotta Warmth & Sand">
+              <input type="radio" name="color-preset" value="terracotta-sand">
+              <div class="palette-swatch">
+                <div style="background-color: #c9623b;"></div>
+                <div style="background-color: #f7f2ea;"></div>
+              </div>
+            </label>
+            <label class="palette-preset" title="Charcoal Minimalist & Snow">
+              <input type="radio" name="color-preset" value="charcoal-snow">
+              <div class="palette-swatch">
+                <div style="background-color: #222222;"></div>
+                <div style="background-color: #ffffff;"></div>
+              </div>
+            </label>
+            <label class="palette-preset" title="Sunset Gradient">
+              <input type="radio" name="color-preset" value="sunset-grad">
+              <div class="palette-swatch Sunset-Gradient-Preview">
+                <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+              </div>
+            </label>
+            <label class="palette-preset" title="Custom Picker">
+              <input type="radio" name="color-preset" value="custom">
+              <div class="palette-swatch custom-swatch">
+                <i data-lucide="plus" class="plus-icon"></i>
+              </div>
+            </label>
+          </div>
+
+          <!-- Custom Color Controls (Only displays when custom is selected) -->
+          <div id="custom-color-controls" class="custom-color-controls hidden">
+            <div class="form-row">
+              <div class="form-group third-width">
+                <label for="color-bg">Background</label>
+                <input type="color" id="color-bg" value="#f4f6f0">
+              </div>
+              <div class="form-group third-width">
+                <label for="color-accent">Primary/Accent</label>
+                <input type="color" id="color-accent" value="#2d5a27">
+              </div>
+              <div class="form-group third-width">
+                <label for="color-text">Text Color</label>
+                <input type="color" id="color-text" value="#2d5a27">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Typography & Layout Settings -->
+        <section class="form-section">
+          <div class="section-title-wrapper">
+            <i data-lucide="text-cursor-input" class="section-icon"></i>
+            <h2 class="section-title">Customize Card Info</h2>
+          </div>
+
+          <div class="form-group">
+            <label for="card-title">Welcome Title</label>
+            <input type="text" id="card-title" name="cardTitle" value="Welcome to our Home" placeholder="Welcome to our Home">
+          </div>
+
+          <div class="form-group">
+            <label for="card-subtitle">Instructions / Subtitle</label>
+            <input type="text" id="card-subtitle" name="cardSubtitle" value="Scan the QR code below with your phone camera to connect automatically" placeholder="Scan the QR code to connect">
+          </div>
+
+          <div class="form-group">
+            <label>Card Accent Icon</label>
+            <div class="icon-selector-grid">
+              <label class="icon-option">
+                <input type="radio" name="card-icon" value="wifi" checked>
+                <div class="icon-box"><i data-lucide="wifi"></i></div>
+              </label>
+              <label class="icon-option">
+                <input type="radio" name="card-icon" value="home">
+                <div class="icon-box"><i data-lucide="home"></i></div>
+              </label>
+              <label class="icon-option">
+                <input type="radio" name="card-icon" value="coffee">
+                <div class="icon-box"><i data-lucide="coffee"></i></div>
+              </label>
+              <label class="icon-option">
+                <input type="radio" name="card-icon" value="heart">
+                <div class="icon-box"><i data-lucide="heart"></i></div>
+              </label>
+              <label class="icon-option">
+                <input type="radio" name="card-icon" value="leaf">
+                <div class="icon-box"><i data-lucide="leaf"></i></div>
+              </label>
+              <label class="icon-option">
+                <input type="radio" name="card-icon" value="none">
+                <div class="icon-box">None</div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Print Setup -->
+        <section class="form-section">
+          <div class="section-title-wrapper">
+            <i data-lucide="printer" class="section-icon"></i>
+            <h2 class="section-title">Print Layout Format</h2>
+          </div>
+
+          <div class="layout-selector-grid">
+            <label class="layout-option">
+              <input type="radio" name="print-layout" value="poster" checked>
+              <div class="layout-box">
+                <i data-lucide="file-text"></i>
+                <span>Full Poster</span>
+              </div>
+            </label>
+            <label class="layout-option">
+              <input type="radio" name="print-layout" value="tent">
+              <div class="layout-box">
+                <i data-lucide="fold-horizontal"></i>
+                <span>Folding Tent</span>
+              </div>
+            </label>
+            <label class="layout-option">
+              <input type="radio" name="print-layout" value="grid">
+              <div class="layout-box">
+                <i data-lucide="grid"></i>
+                <span>4 Mini Cards</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Section: Storage & Security -->
+        <section class="form-section storage-settings-section">
+          <div class="section-title-wrapper">
+            <i data-lucide="shield-check" class="section-icon"></i>
+            <h2 class="section-title">Storage & Security</h2>
+          </div>
+
+          <div class="form-group checkbox-group security-opt-in">
+            <label for="remember-settings" class="checkbox-label">
+              <input type="checkbox" id="remember-settings" name="rememberSettings" checked>
+              <span>Remember Design Theme locally</span>
+            </label>
+          </div>
+
+          <div class="form-group checkbox-group security-opt-in">
+            <label for="remember-password" class="checkbox-label">
+              <input type="checkbox" id="remember-password" name="rememberPassword">
+              <span>Remember Wi-Fi details (unencrypted)</span>
+            </label>
+          </div>
+
+          <div class="security-warning hidden" id="password-security-warning">
+            <i data-lucide="alert-triangle"></i>
+            <span>Warning: Your network name and password will be stored in plain text in your browser's local storage. Only enable this on secure, private devices.</span>
+          </div>
+
+          <div class="sidebar-buttons">
+            <button type="button" id="reset-btn" class="secondary-btn">
+              <i data-lucide="rotate-ccw"></i>
+              Reset Design
+            </button>
+            <button type="button" id="save-settings-btn" class="primary-btn">
+              <i data-lucide="save"></i>
+              Save Config
+            </button>
+          </div>
+        </section>
+      </form>
+      
+      <footer class="sidebar-footer">
+        <p>Made with &hearts; for cozy homes. Secure QR generation.</p>
+      </footer>
+    </aside>
+
+    <!-- Right Live Preview Dashboard (Isolated for Print) -->
+    <main id="preview-panel" class="preview-stage">
+      <div class="preview-sticky-controls">
+        <div class="controls-left">
+          <h2 class="preview-panel-title">Interactive Print Preview</h2>
+          <span class="preview-badge" id="layout-indicator">Full-Page Poster (A4/Letter)</span>
+        </div>
+        <div class="controls-right">
+          <button type="button" id="download-qr-png" class="preview-btn secondary" title="Export QR Code as PNG">
+            <i data-lucide="download"></i>
+            <span>Export QR (PNG)</span>
+          </button>
+          <button type="button" id="download-qr-svg" class="preview-btn secondary" title="Export QR Code as SVG">
+            <i data-lucide="code-2"></i>
+            <span>Export QR (SVG)</span>
+          </button>
+          <button type="button" id="print-sheet-btn" class="preview-btn primary" title="Print Sheet (Ctrl+P)">
+            <i data-lucide="printer"></i>
+            <span>Print Sheet</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Simulated Physical Page Workspace -->
+      <div id="print-workspace" class="print-workspace-page format-poster">
+        
+        <!-- Render Target for Sheet Layouts -->
+        <div id="sheet-render-target" class="sheet-render-target">
+          <!-- Dynamic templates are injected or modified here by app.js -->
+        </div>
+
+      </div>
+      
+      <!-- Safe Area Helper Legend (Web View only) -->
+      <div class="preview-legend-helper">
+        <p><i data-lucide="info"></i> Dashed outer line indicates physical page boundaries. Standard margins are pre-configured for safe printing on home inkjet/laser printers.</p>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Main JavaScript App module -->
+</body>
+</html>

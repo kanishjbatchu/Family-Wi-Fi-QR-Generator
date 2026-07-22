@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // Builds the site (npm run build) then starts the Node server.
+      // Runs as a background task: the debugger waits for the "Server ready"
+      // line below before launching Chrome.
+      "label": "serve",
+      "type": "shell",
+      "command": "npm run serve",
+      "windows": {
+        "command": "npm.cmd run serve"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "family-wifi-serve",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "building for production",
+          "endsPattern": "Server ready at http"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Build the site and serve ./dist on http://localhost:8080"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  // Press F5 (or Run and Debug) to build the site, start the Node server,
+  // and open Chrome at the running app — all automatically.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Launch Chrome against localhost",
+      "url": "http://localhost:8080",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true,
+      "preLaunchTask": "serve"
+    }
+  ]
+}
